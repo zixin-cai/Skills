@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interactive Research Report"
+  short_description: "Build a sourced interactive report with a static fallback"
+  default_prompt: "Use $interactive-research-report-en to build a sourced interactive report with a static fallback."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Development"
+  short_description: "Build and troubleshoot Rust crates and command-line tools"
+  default_prompt: "Use $rust-development to build and troubleshoot Rust crates and command-line tools."

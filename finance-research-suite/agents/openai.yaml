@@ -1,0 +1,4 @@
+interface:
+  display_name: "Finance Research Suite"
+  short_description: "Present approved financial results in a readable report"
+  default_prompt: "Use $finance-research-suite to present approved financial results in a readable report."

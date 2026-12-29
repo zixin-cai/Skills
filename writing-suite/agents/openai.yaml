@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing Suite"
+  short_description: "Edit, translate and compare English and Chinese drafts"
+  default_prompt: "Use $writing-suite to edit, translate and compare English and Chinese drafts."

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0l66LTZNRb/vng4mWtW0EDW2wbjISlnDWTYhYfiQ72I='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio Books · Returns</title>
+<style>
+*{box-sizing:border-box}body{--ink:#172f30;--accent:#126651;--faint:#526564;--line:#d8dfdc;--red:#9f401f;--tint:#e3f0ea;--serif:"Songti SC","Source Han Serif SC",serif;background:#f6f7f4;color:var(--ink);margin:0;font:1rem/1.55 "PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+button,textarea{font:inherit;color:inherit}button{border:0;cursor:pointer;background:transparent;padding:0;min-height:44px}
+button:hover{background:var(--tint)}
+:is(button,textarea):focus-visible{outline:3px solid #146a9b;outline-offset:-3px}
+svg{display:block}p,h1,h2,h3{margin:0}
+.wrap{width:min(95%,1392px);margin:auto}header{background:#153a36;color:white}
+header .wrap,.brand,.hrow,.cell,.row,.toolbar,.line,.notehead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{padding-block:17px}.brand{font:700 23px var(--serif);letter-spacing:.09em}.brand svg{color:#fae3b4}
+header p{color:#d9e6de;font-size:13px}.intro{padding:34px 0 25px}.hrow{align-items:end;flex-wrap:wrap}
+h1{font-size:clamp(28px,2.9vw,40px);letter-spacing:-.035em;line-height:1.3}
+.intro p{font-size:14px;margin-top:7px;color:var(--faint)}
+small,.muted,time{color:var(--faint);font-size:13px}
+.workspace{display:grid;grid-template-columns:200px minmax(300px,32fr) minmax(500px,58fr);gap:16px;align-items:start}
+.workspace>*{min-width:0}
+#filters{padding:18px 10px 0 0}#filters h2, .eyebrow{color:var(--faint);font-weight:600;letter-spacing:.07em;font-size:13px}
+#filters h2{margin:0 0 10px 12px}
+.choice{display:flex;gap:10px;justify-content:space-between;align-items:center;width:100%;padding:7px 12px;min-height:47px;text-align:left;font-size:15px}
+.choice span:last-child{font:14px Menlo,monospace}button[aria-pressed=true]{background:var(--tint);font-weight:650;box-shadow:inset 3px 0 var(--accent);color:#0d5141}
+#list,#detail{border:1px solid var(--line);background:white}
+#list h2{font-size:16px}.toolbar{padding:18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.record{display:block;text-align:left;padding:18px 18px 17px;width:100%;font-variant-numeric:tabular-nums}
+.record+.record{border-top:1px solid var(--line)}
+.record b{font-weight:600}.record .cell{font-size:13px;color:var(--faint);gap:8px}.record .row{margin:7px 0 8px;align-items:baseline}
+.record .amount{font-size:17px;font-weight:620;white-space:nowrap;letter-spacing:.015em}
+.record .tag{color:var(--red);font-size:13px}.record [data-draft]{color:var(--accent)}
+.num{font:500 13px/1.5 Menlo,monospace;letter-spacing:.012em}
+#filter{font-size:14px;color:var(--accent);padding:0 8px;text-decoration:underline;text-underline-offset:5px}
+#detail{padding:clamp(20px,2.45vw,38px)}
+#detail h2{font-size:24px;font-weight:620;margin-top:4px;letter-spacing:-.01em}
+#back{color:var(--accent);font-size:15px;margin-bottom:10px}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-block:26px;border-block:1px solid var(--line);padding-block:21px}
+.money span{color:var(--faint);display:block;font-size:14px;margin-bottom:8px}
+.money b{display:block;font:600 clamp(25px,2.5vw,36px)/1.11 "Avenir Next",sans-serif;letter-spacing:-.018em;font-variant-numeric:tabular-nums}
+.money div:first-child b{color:var(--accent)}
+.line{justify-content:start;gap:18px}
+.line h3{font:700 22px/1.3 var(--serif);margin:3px 0 6px}
+.cover{color:var(--fog);position:relative;flex:0 0 67px;height:94px;padding:11px 6px 5px 9px;background:var(--hue);border-left:4px double #ffffff42;font:700 12px/1.16 var(--serif);overflow:hidden}
+.cover:after{content:"";position:absolute;width:77px;height:77px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,var(--fog) 3px 4px);left:8px;bottom:-35px}
+.desc{font-size:15px;line-height:1.8;background:#f6f7f4;padding:15px 18px;margin:22px 0 24px;border-left:3px solid #97aa9d}
+.desc span{display:block;font-size:13px;color:var(--faint);margin-bottom:3px}
+label{font-weight:600}.notehead{flex-wrap:wrap;gap:4px}
+textarea{display:block;width:100%;padding:14px;border:1px solid #9caaa7;background:#fff;border-radius:4px;resize:vertical;min-height:100px;margin-top:10px}
+textarea::placeholder{color:#64716d}
+#saved{color:var(--accent);font-size:13px}
+footer{padding:19px 0 34px;font-size:13px;color:var(--faint)}
+body[data-mode="2"] .workspace{grid-template-columns:minmax(300px,35fr) minmax(500px,60fr)}
+body:not([data-mode="3"]) #filters{grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 12px}
+body:not([data-mode="3"]) #filters h2{flex-basis:100%;margin:0 0 4px 0}
+body:not([data-mode="3"]) .choice{width:auto;padding:6px 11px}
+body[data-mode="1"] .workspace{grid-template-columns:1fr}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}.brand{font-size:20px}header .wrap{padding:14px 0}.intro{padding:24px 0 18px}.intro p{line-height:1.6}#detail{padding:17px}#detail h2{font-size:22px}.money{gap:12px;margin:20px 0}.money b{font-size:24px}.toolbar{padding:9px 13px}header p{font-size:12px}.line{gap:13px}.desc{padding:12px}.num{font-size:12px}.line h3{font-size:20px}}
+@media(max-width:400px){.money{grid-template-columns:1fr}.money div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.money span{margin:0}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px;text-decoration:underline}.cover{border:1px solid CanvasText}:is(button,textarea):focus-visible{outline:3px dashed CanvasText}}
+</style>
+</head>
+<body data-mode="1">
+<header><div class="wrap"><div class="brand"><svg width="31" height="27" viewBox="0 0 31 27" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 7v15l13 3 14-3V7M15 25V8Q12 4 6 3v15q5 0 9 4m0 0q3-4 10-5V2q-6 1-10 6"/></svg>Folio Books</div><p>Returns demo</p></div></header>
+<main class="wrap">
+<div class="intro"><div class="hrow"><h1>Review refund requests</h1><small id="mode"></small></div><p>Choose a request and compare amounts. Type a note, then resize the window or switch requests.</p></div>
+<div class="workspace" id="area">
+<aside id="filters" hidden><h2>Filter by reason</h2><div id="options" style="display:contents"></div></aside>
+<section id="list" aria-label="Refund queue">
+<div class="toolbar"><div><h2 id="heading">All requests</h2><small id="count" aria-live="polite"></small></div><button id="filter" aria-expanded="false" aria-controls="filters">Filter</button></div>
+<div id="rows"></div>
+</section>
+<section id="detail" aria-label="Request details">
+<button id="back">← Back to requests</button>
+<div class="row"><span id="order" class="num"></span><time id="time"></time></div>
+<h2 id="reason" tabindex="-1"></h2>
+<div class="money"><div><span>Requested</span><b id="ask"></b></div><div><span>Order total</span><b id="paid"></b></div></div>
+<div class="line"><div class="cover" id="cover" aria-hidden="true"></div><div><p class="eyebrow">Item</p><h3 id="book"></h3><p id="copies" class="muted"></p></div></div>
+<p class="desc"><span>Customer message</span><b id="remark" style="font-weight:400"></b></p>
+<div class="notehead"><label for="memo">Review notes</label><span id="saved" role="status"></span></div>
+<textarea id="memo" rows="3" maxlength="500" placeholder="Check the number of copies and the amount paid."></textarea>
+</section>
+</div>
+<footer>Sample data · Refreshing clears all drafts. This demo cannot submit requests or issue refunds.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const rows=[
+['Q-1708','10:42','Yu Chen','Damaged','Coast Notes',4800,9600,2,'One spine split. The other book is fine. I only need a refund for one copy.','#1d5962','#fff3cd'],
+['Q-1706','10:28','Yuan Lin','Duplicate','Wood and Paper',8600,8600,1,'I already have this edition and would like to return the extra copy.','#934532','#ffe4bb'],
+['Q-1699','10:13','Tong Cheng','Wrong edition','Star Maps',6900,6900,1,'I ordered the revised edition but the cover does not say it is revised.','#342d58','#ede6c8'],
+['Q-1693','09:51','Yi Zhou','Damaged','Island Flora',12800,12800,1,'The corner of the parcel was torn and the pages are creased.','#516634','#ffedb0'],
+['Q-1687','09:37','Sha Luo','Duplicate','Hill Walks',3500,7000,2,'I needed one copy but selected two at checkout.','#7d3a1b','#fae4db']];
+const labels=['All requests',...new Set(rows.map(r=>r[3]))],notes=new Map(),fmt=n=>'¥'+(n/100).toFixed(2);
+let active=0,category=0,mode=0,screen='list',panel=false,lastY=0;
+const show=(id,s)=>$(id).textContent=s;
+const chosen=i=>!category||rows[i][3]===labels[category];
+function element(parent,tag,text,cls){
+ const node=document.createElement(tag);node.className=cls||'';node.textContent=text;parent.append(node);return node;
+}
+const buttons=labels.map((label,index)=>{
+ const btn=element($('options'),'button','','choice');
+ element(btn,'span',label);element(btn,'span',rows.filter(r=>!index||r[3]===label).length);
+ btn.onclick=()=>{
+  category=index;if(!chosen(active))active=rows.findIndex((_,i)=>chosen(i));panel=false;screen='list';draw();
+  if(mode<3)$('filter').focus();
+ };return btn;
+});
+const items=rows.map(([id,time,person,why,book,ask],index)=>{
+ const btn=element($('rows'),'button','','record');
+ const top=element(btn,'div','','cell');element(top,'span',id,'num');element(top,'span',time);
+ const mid=element(btn,'div','','row');element(mid,'b',person+' · '+book);element(mid,'span',fmt(ask),'amount');
+ const foot=element(btn,'div','','cell');element(foot,'span',why,'tag');element(foot,'span','').dataset.draft='';
+ btn.onclick=()=>{lastY=window.scrollY;active=index;screen='detail';panel=false;draw();if(mode===1)$('reason').focus()};
+ return btn;
+});
+function noteState(){
+ const has=notes.has(active);show('saved',has?'Draft kept on this page':'');
+ items[active].querySelector('[data-draft]').textContent=has?'Draft':'';
+}
+function draw(){
+ const [id,time,name,why,book,ask,paid,n,message,fg,bg]=rows[active];
+ $('list').hidden=mode===1&&screen==='detail';$('detail').hidden=mode===1&&screen!=='detail';
+ $('filter').hidden=mode===3;$('back').hidden=mode!==1;
+ $('filters').hidden=mode!==3&&(!panel||$('list').hidden);
+ $('filter').setAttribute('aria-expanded',String(!$('filters').hidden));
+ show('filter',category?'Filter (1)':'Filter');show('heading',labels[category]);
+ show('count',category?rows.filter((_,i)=>chosen(i)).length+' of '+rows.length:rows.length+' total');
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===category)));
+ items.forEach((b,i)=>{b.hidden=!chosen(i);b.setAttribute('aria-pressed',String(i===active&&!$('detail').hidden))});
+ show('order',id);show('time','Today '+time);show('reason',name+' · '+why);show('ask',fmt(ask));show('paid',fmt(paid));show('book',book);show('cover',book);
+ $('cover').style.setProperty('--hue',fg);$('cover').style.setProperty('--fog',bg);
+ show('copies',n+(n===1?' copy':' copies')+' · Total covers all copies');show('remark',message);
+ const memo=notes.get(active)||'';if($('memo').value!==memo)$('memo').value=memo;noteState();
+}
+$('memo').oninput=e=>{const v=e.target.value;if(v)notes.set(active,v);else notes.delete(active);noteState()};
+$('back').onclick=()=>{screen='list';draw();window.scrollTo(0,lastY);items[active].focus()};
+$('filter').onclick=()=>{panel=!panel;draw();if(panel)buttons[category].focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode<3&&panel){panel=false;draw();$('filter').focus()}});
+function adapt(width){
+ const next=width>=1032?3:width>=816?2:1;if(next===mode)return;
+ const cur=document.activeElement;
+ if(mode&&next===1)screen=$('list').contains(cur)||$('filters').contains(cur)?'list':'detail';
+ panel=false;mode=next;document.body.dataset.mode=mode;
+ show('mode',['','One pane · Single request','Two panes · Compare','Three panes · Batch review'][mode]);
+ draw();
+ if(cur!==document.body&&cur.closest('[hidden]')){
+   if(cur===$('back'))$('reason').focus();
+   else if(mode===3)buttons[category].focus();
+   else $('filter').focus();
+ }
+}
+adapt($('area').getBoundingClientRect().width);
+new ResizeObserver(entries=>adapt(entries[0].contentRect.width)).observe($('area'));
+</script></body></html>

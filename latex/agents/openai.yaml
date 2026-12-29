@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX"
+  short_description: "Find the main TeX file, compile and diagnose build errors"
+  default_prompt: "Use $latex to find the main TeX file, compile and diagnose build errors."

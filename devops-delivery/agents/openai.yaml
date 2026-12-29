@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevOps Delivery"
+  short_description: "Plan a rollout and assess service health and recovery"
+  default_prompt: "Use $devops-delivery to plan a rollout and assess service health and recovery."

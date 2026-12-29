@@ -1,0 +1,4 @@
+interface:
+  display_name: "Citation Management"
+  short_description: "Convert, reconcile and check existing references"
+  default_prompt: "Use $citation-management to convert, reconcile and check existing references."

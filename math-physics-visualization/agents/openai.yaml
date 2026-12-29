@@ -1,0 +1,4 @@
+interface:
+  display_name: "Math and Physics Visualization"
+  short_description: "Illustrate proofs and simulate motion with linked equations"
+  default_prompt: "Use $math-physics-visualization to choose a visual explanation for this problem and verify the derivation and key states."

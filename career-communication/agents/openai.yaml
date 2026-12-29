@@ -1,0 +1,4 @@
+interface:
+  display_name: "Career Communication"
+  short_description: "Tailor a CV, reply to recruiters or rehearse an interview"
+  default_prompt: "Use $career-communication to tailor a CV, reply to recruiters or rehearse an interview."

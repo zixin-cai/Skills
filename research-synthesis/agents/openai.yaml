@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Synthesis"
+  short_description: "Compare studies, trace shared samples and explain disagreement"
+  default_prompt: "Use $research-synthesis to write a sourced review of these studies. Identify shared samples, the strongest counterexample and what remains uncertain."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Illustration"
+  short_description: "Draw and check apparatus, methods and mechanism diagrams"
+  default_prompt: "Use $scientific-illustration to choose a view for this study and verify the connections, units, caption and publication size."

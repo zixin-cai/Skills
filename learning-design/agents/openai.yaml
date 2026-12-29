@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learning Design"
+  short_description: "Design a lesson, practice tasks and diagnostic feedback"
+  default_prompt: "Use $learning-design to design a lesson, practice tasks and diagnostic feedback."

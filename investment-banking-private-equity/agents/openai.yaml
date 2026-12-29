@@ -1,0 +1,4 @@
+interface:
+  display_name: "Investment Banking & Private Equity"
+  short_description: "Check funding, deal terms and acquisition assumptions"
+  default_prompt: "Use $investment-banking-private-equity to check funding, deal terms and acquisition assumptions."

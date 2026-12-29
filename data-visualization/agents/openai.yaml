@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Visualization"
+  short_description: "Design charts, research panels, maps and dashboard comparisons"
+  default_prompt: "Use $data-visualization to visualize these prepared data and check the comparison, labels and scale."

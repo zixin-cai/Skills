@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Art Direction"
+  short_description: "Plan cuts, captions and framing, then check the finished edit"
+  default_prompt: "Use $video-art-direction to choose framing, pacing and sound for this footage and audience, then check key actions and captions."

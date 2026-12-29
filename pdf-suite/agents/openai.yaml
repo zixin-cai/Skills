@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF Suite"
+  short_description: "Check form fields, rendering and PDF page geometry"
+  default_prompt: "Use $pdf-suite to check form fields, rendering and PDF page geometry."

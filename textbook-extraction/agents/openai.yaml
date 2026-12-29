@@ -1,0 +1,4 @@
+interface:
+  display_name: "Textbook Extraction"
+  short_description: "Check equations, figures and reading order against PDF pages"
+  default_prompt: "Use $textbook-extraction to extract the requested derivation and figure from my lecture notes. Verify page numbers, symbols and assumptions, and flag any unreadable parts."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codebase Engineering"
+  short_description: "Trace behavior through a codebase and plan a refactor"
+  default_prompt: "Use $codebase-engineering to trace behavior through a codebase and plan a refactor."

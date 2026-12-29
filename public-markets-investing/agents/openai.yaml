@@ -1,0 +1,4 @@
+interface:
+  display_name: "Public Markets Investing"
+  short_description: "Test a listed-company thesis and compare scenarios"
+  default_prompt: "Use $public-markets-investing to test a listed-company thesis and compare scenarios."

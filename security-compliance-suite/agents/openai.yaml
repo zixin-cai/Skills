@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security & Compliance Suite"
+  short_description: "Review controls, data flows and gaps in audit evidence"
+  default_prompt: "Use $security-compliance-suite to review controls, data flows and gaps in audit evidence."

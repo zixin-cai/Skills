@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quantitative Verification"
+  short_description: "Audit derivations, units, uncertainty and numerical convergence"
+  default_prompt: "Use $quantitative-verification to check this result for hidden assumptions, unit errors and uncertainty. Show what holds with an independently reproducible example."

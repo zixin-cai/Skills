@@ -1,0 +1,4 @@
+interface:
+  display_name: "Corporate Finance & Accounting"
+  short_description: "Reconcile statements and explain cash flow differences"
+  default_prompt: "Use $corporate-finance-accounting to reconcile statements and explain cash flow differences."

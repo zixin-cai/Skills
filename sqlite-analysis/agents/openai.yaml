@@ -1,0 +1,4 @@
+interface:
+  display_name: "SQLite Analysis"
+  short_description: "Inspect a schema and check joins using read-only SQL"
+  default_prompt: "Use $sqlite-analysis to inspect a schema and check joins using read-only SQL."

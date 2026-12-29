@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stock Data Suite"
+  short_description: "Reconcile prices, calendars and market indicators"
+  default_prompt: "Use $stock-data-suite to reconcile prices, calendars and market indicators."

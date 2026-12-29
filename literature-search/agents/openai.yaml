@@ -1,0 +1,4 @@
+interface:
+  display_name: "Literature Search"
+  short_description: "Find studies and datasets, trace citations and verify DOIs"
+  default_prompt: "Use $literature-search to find relevant papers, report coverage, locate supporting evidence and flag unresolved records."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product and Process Docs"
+  short_description: "Turn decisions into requirements and operating procedures"
+  default_prompt: "Use $product-and-process-docs to turn decisions into requirements and operating procedures."

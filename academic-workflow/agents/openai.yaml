@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Workflow"
+  short_description: "Edit scientific prose and prepare reviewer responses"
+  default_prompt: "Use $academic-workflow to edit scientific prose and prepare reviewer responses."

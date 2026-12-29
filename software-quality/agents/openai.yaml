@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Quality"
+  short_description: "Reproduce a defect and verify focused regression coverage"
+  default_prompt: "Use $software-quality to reproduce a defect and verify focused regression coverage."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Subscription Retention and Recovery"
+  short_description: "Design recovery, retention and win-back journeys"
+  default_prompt: "Use $marketing-lifecycle to design recovery, retention and win-back journeys."

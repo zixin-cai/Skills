@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deep Research"
+  short_description: "Verify a claim using primary and conflicting evidence"
+  default_prompt: "Use $deep-research to verify a claim using primary and conflicting evidence."

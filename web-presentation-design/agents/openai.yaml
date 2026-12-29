@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Presentation Design"
+  short_description: "Build a legible browser-based presentation"
+  default_prompt: "Use $web-presentation-design to build a legible browser-based presentation."

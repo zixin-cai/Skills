@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Analysis"
+  short_description: "Trace paper claims to figures and check reported results"
+  default_prompt: "Use $paper-analysis to explain this paper’s main figure, trace it to the methods and assumptions, and assess which conclusions hold."

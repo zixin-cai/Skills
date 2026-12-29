@@ -1,0 +1,4 @@
+interface:
+  display_name: "Office Suite"
+  short_description: "Plan editable slides and coordinated Office deliverables"
+  default_prompt: "Use $office-suite to plan editable slides and coordinated Office deliverables."

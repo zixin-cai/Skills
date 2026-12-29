@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Analysis and Experiments"
+  short_description: "Test model validation, leakage and shared measurement errors"
+  default_prompt: "Use $data-analysis-and-experiments to test model validation, leakage and shared measurement errors."

@@ -1,0 +1,4 @@
+Shot,Purpose,Source,Source in,Source out,Edit in,Edit out,FPS,Opening focus,Cue frames and motion,Readable from,Readable until,Closing focus,Text and sound,Vertical treatment,Check
+A,Orient,Sample recording,300,360,0,60,30,Both routes in full,42 pointer moves right,0,42,Toward Avoid steps,No voiceover,Keep both endpoints on upper map,Is the start visible after cropping?
+B,Trigger,Sample recording,360,450,60,150,30,Pointer continues into close-up,78 stop / 86 press / 94 feedback,94,150,Avoid steps checked,Keep original control text,Enlarge checkbox and label,Is the label visible before the press?
+C,Confirm,Sample recording,450,600,150,300,30,Fork in map,150 branch extends right,198,300,Ramp route and estimated time,Keep estimate from UI,Show fork and finish together,Can viewers read the whole estimate?

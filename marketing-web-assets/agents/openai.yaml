@@ -1,0 +1,4 @@
+interface:
+  display_name: "Marketing Web Assets"
+  short_description: "Build an HTML email, newsletter or landing page"
+  default_prompt: "Use $marketing-web-assets to build an HTML email, newsletter or landing page."

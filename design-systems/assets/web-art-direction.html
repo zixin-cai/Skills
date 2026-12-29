@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunset Route · One print, three layouts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:100%/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:#1a252e;overflow-wrap:anywhere}
+h1,h2,p,figure,dl,dd{margin:0}
+nav,article,footer{padding-inline:max(5vw,(100vw - 72rem)/2)}
+nav,header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem}
+nav{padding-block:.6rem;background:#152735;color:white}
+h1{font-size:1rem;margin-right:auto}
+a,summary{color:inherit;cursor:pointer;min-height:2.8rem;line-height:1.5;padding-block:.65rem;text-underline-offset:.3em}
+a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(hover:hover){a:hover,summary:hover{text-decoration-thickness:3px;text-decoration-line:underline}}
+article{padding-block:clamp(2rem,6vw,5rem)}
+header{justify-content:space-between;border-top:1px solid;padding-block:.8rem 2rem;font-size:.94rem}
+h2{line-height:1.14;text-wrap:balance}
+strong{font-weight:650}
+.grid{display:grid;align-items:center;gap:1.6rem}
+.grid>*{min-width:0}
+/* The original CSS print scales the sun and sea together in all three layouts. */
+.print{--paper-ink:#ffc982;aspect-ratio:8/5;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 64% 43%,#fa4722 0 22%,transparent 22.2%),var(--paper-ink)}
+.print::before,.print::after,.cape,.light{content:"";position:absolute;inset:0}
+.print::before{background:#286575;clip-path:polygon(0 31%,16% 39%,20% 44%,32% 46%,47% 57%,76% 57%,89% 50%,100% 48%,100% 100%,0 100%)}
+.light{background:repeating-linear-gradient(var(--paper-ink) 0 2.8%,transparent 2.8% 5%);clip-path:polygon(50% 57%,79% 57%,70% 68%,85% 73%,72% 79%,94% 87%,48% 97%,58% 86%,47% 81%,56% 74%,44% 69%,53% 64%)}
+.cape{background:#102f43;clip-path:polygon(0 47%,22% 54%,27% 60%,41% 63%,11% 68%,0 69%,0 80%,30% 84%,27% 87%,63% 100%,100% 100%,100% 63%,90% 70%,77% 73%,83% 77%,72% 88%,52% 93%,63% 100%,0 100%)}
+.print::after{background:repeating-linear-gradient(173deg,transparent 0 2px,#fff3 2px 3px);opacity:.48}
+figcaption{font-size:.9rem;padding-block:.6rem}
+.show{background:#ffefce;color:#102f43}
+.show h2{font-size:clamp(2.5rem,13vw,6rem);letter-spacing:-.04em}
+.show h2 span{display:inline-block}
+.show p{margin-block:1.4rem;max-width:24em;line-height:1.8}
+.show a{font-weight:700;display:inline-block}
+.notes{background:#fffcf6}
+.notes h2,.notes p{font-family:"Songti SC","STSong","SimSun",serif}
+.notes h2{font-size:clamp(2rem,4vw,3.4rem);margin-bottom:1rem}
+.notes p{max-width:32em;text-wrap:pretty;font-size:1.125rem;line-height:1.9}
+.notes p+p{margin-top:1em}
+.notes figcaption{border-bottom:1px solid #999389}
+.editions{background:#edf4f6;font-variant-numeric:tabular-nums}
+.editions .grid{grid-template-columns:1fr minmax(4rem,15%);gap:1rem;margin-bottom:1.4rem}
+.editions h2{font-size:clamp(1.65rem,3vw,2.6rem);margin-bottom:.6rem}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{border-bottom:1px solid #afc3ca;padding:.85rem .35rem .85rem 0}
+thead{background:#193b49;color:white;font-size:.9rem}
+th:first-child{padding-left:.5rem}
+td:nth-child(3),th:nth-child(3){text-align:right;padding-right:.8rem;white-space:nowrap}
+td:last-child,th:last-child{text-align:right;padding-right:.5rem}
+td span{display:inline-block}
+td strong{color:#005d49}
+details{margin-top:1.25rem}
+summary{font-weight:600;width:fit-content}
+details p{max-width:36em}
+footer{padding-block:1.2rem;justify-content:space-between;font-size:.94rem}
+@media(min-width:46em){
+ .show .grid{grid-template-columns:4fr 7fr}
+ .show h2{font-size:clamp(3.5rem,8vw,7.4rem);line-height:1.01}
+ .show h2 span{display:block}
+ .notes .grid{grid-template-columns:2fr 1fr;max-width:60rem;margin-inline:auto;align-items:start;gap:min(7vw,6rem)}
+ .notes figure{margin-top:.5rem}
+}
+@media(max-width:30em){
+ nav{gap:0 1.3rem}
+ h1{flex-basis:100%}
+ .show .grid{gap:1rem}
+ .show p{margin:.9rem 0 .3rem}
+ th,td{font-size:.875rem}
+ td:nth-child(3),th:nth-child(3){padding-right:.3rem}
+ td:last-child,th:last-child{width:5em}
+}
+</style>
+<nav id="top" aria-label="Three layouts">
+<h1>One print, three layouts</h1>
+<a href="#show">Exhibition</a><a href="#notes">Studio notes</a><a href="#editions">Editions</a>
+</nav>
+<main>
+<article class="show" id="show">
+<header><strong>Tide Print Studio</strong><span>Spring exhibition · Four-color screen print</span></header>
+<div class="grid">
+<div><h2><span>Sunset</span> <span>Route</span></h2>
+<p>As the last ferry pulled away, a broken line of gold was all that remained on the water. We caught those few minutes in four layers of ink.</p>
+<a href="#notes">How we printed the gold line</a></div>
+<figure><div class="print" role="img" aria-label="An orange sun between two shores casts broken gold lines across a teal sea"><i class="light"></i><i class="cape"></i></div>
+<figcaption>Sunset Route / Original 48 × 30 cm</figcaption></figure>
+</div>
+</article>
+<article class="notes" id="notes">
+<header><strong>Tide Print Studio · Studio notes</strong><span>Four-color screen print</span></header>
+<div class="grid">
+<div><h2>Sunset Route</h2>
+<p>As the last ferry pulled away, a broken line of gold was all that remained on the water. We caught those few minutes in four layers of ink.</p>
+<p>We covered the paper in pale gold. Once it dried, we printed the vermilion sun. The third layer would have covered the sea in blue, so we blocked a few narrow strips on the screen to let the gold show through.</p>
+<p>The navy headlands came last. A little more land on the right would have buried the lowest gold line. We pulled that shore back twice during proofing.</p>
+</div>
+<figure><div class="print" role="img" aria-label="Sunset Route, with pale gold lines on the sea matching the sky"><i class="light"></i><i class="cape"></i></div>
+<figcaption>Original 48 × 30 cm. One layer of ink gives us both sky and reflection.</figcaption></figure>
+</div>
+</article>
+<article class="editions" id="editions">
+<header><strong>Tide Print Studio · Editions</strong><span>Sample prices · CNY per print</span></header>
+<div class="grid"><div><h2>Sunset Route</h2><p>Four-color screen print · Unframed</p></div>
+<div class="print" role="img" aria-label="Sunset Route thumbnail"><i class="light"></i><i class="cape"></i></div></div>
+<table aria-label="Compare Sunset Route editions">
+<thead><tr><th scope="col">Edition</th><th scope="col">Art (cm)</th><th scope="col">Price</th><th scope="col">Stock</th></tr></thead>
+<tbody>
+<tr><th scope="row">Small</th><td><span>32 × 20</span></td><td>¥280</td><td><strong>In stock</strong></td></tr>
+<tr><th scope="row">Original</th><td><span>48 × 30</span></td><td>¥460</td><td><strong>2 left</strong></td></tr>
+<tr><th scope="row">Large</th><td><span>80 × 50</span></td><td>¥780</td><td>Sold out</td></tr>
+</tbody></table>
+<details><summary>What size frame do I need?</summary><p>All three editions have a 3 cm margin on each side. Choose a frame for the full sheet, 54 × 36 cm for the original.</p></details>
+</article>
+</main>
+<footer><span>Layout study · Fictional print, show and stock. No purchases.</span><a href="#top">Back to top</a></footer>
+</html>

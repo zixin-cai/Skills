@@ -1,0 +1,9 @@
+# Method sources and adaptations
+
+Links are pinned to the GitHub commits used. Both repositories use the MIT license. Only methods were adapted. Upstream scripts, search services, generators and fixed output counts were omitted.
+
+- K-Dense Inc.'s [literature-review](https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/literature-review/SKILL.md#L89-L98) and [workflow phases 4 and 5](https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/literature-review/references/core_workflow.md#L139-L200) distinguish records, reports and studies and cover outcome extraction, bias assessment and thematic synthesis. The local matrix extends report-to-study mapping to sample overlap.
+- The same repository's [scientific-critical-thinking evidence assessment](https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/scientific-critical-thinking/references/core_capabilities.md#L189-L244) informs design selection, independent replication and convergence across methods. Here these principles guide counterexample comparisons and sensitivity checks that omit shared data.
+- wp-a's [nature-academic-search citation mapping](https://github.com/wp-a/nature-academic-search/blob/b1159bf4db385b066aa9c53130e6710c12d42a59/references/search-workflows.md#L49-L69) informs edge direction, merging duplicate observations and coverage limits. The [K-Dense OpenAlex example](https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/paper-lookup/references/openalex.md#L49-L55) shows citation ranking. This adaptation separates discovery order from judgment and compares citation context, concept change and sample dependence.
+
+Both CSV files, the classroom exercise, its numerical examples and the sample synthesis were written locally.

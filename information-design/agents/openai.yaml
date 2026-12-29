@@ -1,0 +1,4 @@
+interface:
+  display_name: "Information Design"
+  short_description: "Direct images, photo series and process diagrams"
+  default_prompt: "Use $information-design to direct images, photo series and process diagrams."

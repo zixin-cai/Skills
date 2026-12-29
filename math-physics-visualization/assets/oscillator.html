@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-WXOIwEBF2/qRTaUHtZ+RbpfEIQiUZS+R2eZyPWV2bdw='; base-uri 'none'; form-action 'none'">
+<title>Spring oscillator · Does the block stop at equilibrium?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ef;color:#142f36;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100% - 32px,980px);margin:32px auto}
+header,.transport,label div,.stats{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{flex-wrap:wrap;border-bottom:2px solid;padding-bottom:8px;font-weight:640}
+h1{text-wrap:balance;font:700 clamp(26px,4vw,40px)/1.35 Georgia,"Songti SC",serif;margin:22px 0 10px}
+p{margin:6px 0 14px}small,.note{color:#455e62;font-size:14px}
+.layout,.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.controls{grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 4px}
+figure{margin:0}figcaption small{display:block;font-weight:400}figcaption{font-weight:650;padding:8px 0;border-top:1px solid #aabab9}
+svg{width:100%;display:block;font:15px system-ui;fill:#455e62}
+.grid{stroke:#ccd5d0;fill:none}.axis{stroke:#6d8181;fill:none}
+.trace,.past,#spring{stroke:#087775;stroke-width:2.6;fill:none;stroke-linejoin:round}
+.trace{stroke:#84a9a6;stroke-width:1.8;stroke-dasharray:4 3}
+.dot{fill:#bb4625;stroke:white;stroke-width:2}
+.stats{background:#e4efea;padding:12px 16px;flex-wrap:wrap;gap:6px 16px}
+.stats b,output,#mode{color:#075f60}
+.transport{margin-top:16px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;border:1px solid #075f60;color:#075f60;background:transparent;border-radius:5px;min-height:44px;padding:4px 15px;cursor:pointer}
+button:first-child{color:white;background:#075f60}
+input{display:block;width:100%;accent-color:#087775;cursor:pointer;height:32px;margin:0}
+:focus-visible{outline:3px solid #bb4625;outline-offset:3px}
+#time{flex:1;min-width:100px}
+details{margin-top:16px;border-top:1px solid #aabab9;padding-top:12px}
+summary{cursor:pointer;font-weight:640}
+@media(max-width:690px){main{margin:16px auto}.layout,.controls{grid-template-columns:1fr;gap:8px}#time{order:4;flex-basis:100%}.transport{gap:6px}button{padding:4px 11px}.stats{padding:10px;font-size:14px}svg{max-width:460px;margin:auto;font-size:19px}}
+</style>
+<main>
+<header><span>Mechanics lab / Free vibration</span><span id="mode"></span></header>
+<h1>Does the block stop as it crosses equilibrium?</h1>
+<p>Press Play with the default settings. As the block crosses the center line, is the point on the phase plot above or below the horizontal axis?</p>
+<div class="stats"><span>Displacement <b id="x"></b> m</span><span>Velocity <b id="v"></b> m/s</span><span>Mechanical energy <b id="energy"></b> J</span></div>
+<div class="layout">
+<figure>
+<figcaption>Spring and phase plot <small>Shared axis, positive to the right</small></figcaption>
+<svg viewBox="0 0 460 335" role="img" aria-label="The center of the block aligns with the phase point below. Its vertical coordinate gives velocity.">
+<path d="M7 18V64M7 62H450" class="axis" stroke-width="2"/>
+<path id="spring"/><path d="M230 5V304" stroke="#6d8181" stroke-dasharray="4 4"/>
+<g id="block"><rect x="-17" y="23" width="34" height="38" rx="4" fill="#bb4625"/><circle cy="42" r="3" fill="white"/></g>
+<path class="grid" d="M50 82H410V304H50ZM110 82V304M350 82V304M50 119H410M50 267H410"/>
+<path class="axis" d="M50 193H410M230 82V304"/>
+<g text-anchor="end"><text x="41" y="87">3</text><text x="41" y="198">0</text><text x="41" y="309">−3</text></g>
+<text x="54" y="101">v (m/s)</text>
+<g text-anchor="middle"><text x="110" y="325">−1</text><text x="230" y="325">0</text><text x="350" y="325">1</text><text x="415" y="325">x (m)</text></g>
+<path class="trace" id="phase"/><path class="past" id="trail"/>
+<path id="guide" stroke="#bb4625" stroke-dasharray="3 4" fill="none"/><circle id="point" r="6" class="dot"/>
+</svg>
+</figure>
+<figure>
+<figcaption>Displacement over time <small>Slope gives velocity</small></figcaption>
+<svg viewBox="0 0 460 335" role="img" aria-label="Displacement from 0 to 12 seconds with a tangent at the current time">
+<text x="50" y="31">x (m)</text><path d="M300 26h30" stroke="#bb4625" stroke-width="2"/><text x="338" y="31">Tangent</text>
+<path class="grid" d="M50 46H410V304H50ZM140 46V304M230 46V304M320 46V304M50 89H410M50 261H410"/>
+<path class="axis" d="M50 175H410M50 46V304"/>
+<g text-anchor="end"><text x="40" y="94">1</text><text x="40" y="180">0</text><text x="40" y="266">−1</text></g>
+<g text-anchor="middle"><text x="50" y="325">0</text><text x="140" y="325">3</text><text x="230" y="325">6</text><text x="320" y="325">9</text><text x="410" y="325">12</text><text x="441" y="325" font-size="16">t (s)</text></g>
+<path class="trace" id="wave"/><path class="past" id="historyPath"/>
+<path id="cursor" stroke="#bb4625" stroke-dasharray="3 4"/><defs><clipPath id="timePlot"><rect x="50" y="46" width="360" height="258"/></clipPath></defs>
+<path id="tangent" clip-path="url(#timePlot)" stroke="#bb4625" stroke-width="2.5"/>
+<circle id="now" r="6" class="dot"/>
+</svg>
+</figure>
+</div>
+<div class="transport">
+<button id="play">Play</button><button id="reset">Reset</button>
+<label for="time">Time <span id="clock"></span> s</label><input type="range" id="time" min="0" max="12" step=".01" value="0">
+</div>
+<div class="controls">
+<label><div>Initial position x₀ <output id="startValue" for="start"></output></div><input aria-label="Initial displacement in meters" type="range" id="start" min="-1" max="1" step=".05" value=".8"></label>
+<label><div>Initial velocity v₀ <output id="speedValue" for="speed"></output></div><input aria-label="Initial velocity in meters per second" type="range" id="speed" min="-2" max="2" step=".1" value="0"></label>
+<label><div>Damping ratio ζ <output id="ratioValue" for="ratio"></output></div><input aria-label="Dimensionless damping ratio" type="range" id="ratio" min="0" max="2" step=".01" value=".12"></label>
+</div>
+<p class="note">Solid teal lines trace the motion so far. Dashed lines show the prediction through 12 seconds. Drag the timeline to pause. Changing the initial conditions or damping returns you to the start. Use Tab to select a slider and arrow keys to adjust it.</p>
+<details open><summary>How the forces change mechanical energy</summary>
+<p>The block moves horizontally without external driving or friction beyond linear damping. Its mass is m = 1 kg, the spring constant is k = 4 N/m and the damping coefficient is c = 2ζ√(mk). The drawing shows only the spring and block.</p>
+<p>The spring force −kx and damping force −cv give ma = −kx − cv. Multiply by velocity v and rearrange to get mv·a + kx·v = −cv².</p>
+<p>Since a = dv/dt and v = dx/dt, the left side is the rate of change of mechanical energy E = (mv² + kx²)/2. Thus dE/dt = −cv². Keep the default initial conditions and try ζ = 0, then ζ = 1. When does the phase curve close?</p>
+<p>At x = 0 the spring stores no potential energy. If mechanical energy is still positive, the block crosses the center line with nonzero velocity. On the first crossing with the default settings, the block moves left, the tangent slopes down and the phase point lies below the horizontal axis.</p>
+</details>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const read=id=>el(id).valueAsNumber;
+const show=(id,value)=>el(id).textContent=value;
+const path=(id,d)=>el(id).setAttribute('d',d);
+const fmt=n=>(Math.abs(n)<.0005?0:n).toFixed(3);
+const mass=1, k=4, w=Math.sqrt(k/mass), end=12, rate=100;
+let x0,v0,z,time=0,running=false,last,frame,phase,wave;
+// Fundamental solutions C,S include the exponential envelope.
+function state(t){
+  const a=z*w, b=v0+a*x0;
+  let C,S;
+  if(z===1){C=Math.exp(-a*t);S=t*C}
+  else if(z<1){
+    const d=w*Math.sqrt(1-z*z), e=Math.exp(-a*t);
+    C=e*Math.cos(d*t);S=e*Math.sin(d*t)/d;
+  }else{
+    const d=w*Math.sqrt(z*z-1), slow=Math.exp((-a+d)*t), fast=Math.exp((-a-d)*t);
+    C=(slow+fast)/2;S=(slow-fast)/(2*d);
+  }
+  return [x0*C+b*S,v0*C-(w*w*x0+a*v0)*S];
+}
+const X=x=>230+120*x, V=v=>193-37*v, T=t=>50+30*t, Y=x=>175-86*x;
+function coords(t){
+  const [x,v]=state(t);
+  return [[X(x),V(v)],[T(t),Y(x)]];
+}
+function dot(id,x,y){
+  el(id).setAttribute('cx',x);el(id).setAttribute('cy',y);
+}
+function draw(t){
+  time=t;
+  const [x,v]=state(t), p=X(x), q=V(v), u=T(t), y=Y(x);
+  show('clock',t.toFixed(2));el('time').value=t;
+  show('x',fmt(x));show('v',fmt(v));show('energy',fmt((mass*v*v+k*x*x)/2));
+  el('block').setAttribute('transform','translate('+p+' 0)');
+  let s='M7 42';
+  for(let i=1;i<25;i++) s+='L'+(7+(p-24)*i/25)+' '+(i%2?32:52);
+  path('spring',s+'L'+(p-17)+' 42');
+  path('guide','M'+p+' 61V'+q+'H230');
+  path('cursor','M'+u+' 46V304');
+  const h=Math.min(.65,42/Math.max(1,86*Math.abs(v)));
+  const l=Math.max(0,t-h), r=Math.min(end,t+h);
+  path('tangent','M'+T(l)+' '+Y(x+v*(l-t))+'L'+T(r)+' '+Y(x+v*(r-t)));
+  dot('point',p,q);dot('now',u,y);
+  const n=Math.floor(t*rate)+1;
+  path('trail','M'+phase.slice(0,n).join('L')+'L'+[p,q]);
+  path('historyPath','M'+wave.slice(0,n).join('L')+'L'+[u,y]);
+}
+function pause(){
+  running=false;cancelAnimationFrame(frame);show('play',time>=end?'Replay':'Play');
+}
+function tick(stamp){
+  if(!running)return;
+  draw(Math.min(end,time+Math.max(0,stamp-last)/1000));last=stamp;
+  if(time>=end)pause();else frame=requestAnimationFrame(tick);
+}
+function prepare(){
+  x0=read('start');v0=read('speed');z=read('ratio');
+  show('startValue',x0.toFixed(2)+' m');show('speedValue',v0.toFixed(1)+' m/s');show('ratioValue',z.toFixed(2));
+  show('mode',z===0?'Undamped':z<1?'Underdamped':z===1?'Critically damped':'Overdamped');
+  phase=[];wave=[];
+  for(let i=0;i<=end*rate;i++){
+    const [p,q]=coords(i/rate);phase.push(p.join(','));wave.push(q.join(','));
+  }
+  path('phase','M'+phase.join('L'));path('wave','M'+wave.join('L'));
+  draw(0);pause();
+}
+const params=['start','speed','ratio'];
+for(const id of params)el(id).addEventListener('input',prepare);
+el('reset').onclick=()=>{for(const id of params)el(id).value=el(id).defaultValue;prepare()};
+el('time').oninput=()=>{draw(read('time'));pause()};
+el('play').onclick=()=>{
+  if(running){pause();return}
+  if(time>=end)draw(0);
+  running=true;show('play','Pause');last=performance.now();frame=requestAnimationFrame(tick);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+prepare();
+</script>
+</html>

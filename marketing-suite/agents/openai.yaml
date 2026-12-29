@@ -1,0 +1,4 @@
+interface:
+  display_name: "Marketing Strategy and Content"
+  short_description: "Plan positioning, campaign copy and launch messages"
+  default_prompt: "Use $marketing-suite to plan positioning, campaign copy and launch messages."

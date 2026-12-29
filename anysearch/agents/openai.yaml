@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnySearch"
+  short_description: "Search public sites, batch queries and extract a page"
+  default_prompt: "Use $anysearch to find public primary sources, open relevant pages and flag any gaps."

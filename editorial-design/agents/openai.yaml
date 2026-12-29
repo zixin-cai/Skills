@@ -1,0 +1,4 @@
+interface:
+  display_name: "Editorial Design"
+  short_description: "Typeset documents and design print and screen editions"
+  default_prompt: "Use $editorial-design to typeset documents and design print and screen editions."

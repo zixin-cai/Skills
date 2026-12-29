@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git and GitHub Operations"
+  short_description: "Inspect changes, review a branch and check its base"
+  default_prompt: "Use $git-devops-suite to inspect changes, review a branch and check its base."

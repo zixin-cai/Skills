@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Review"
+  short_description: "Critique a design, compare variants, or verify a fix"
+  default_prompt: "Use $design-review to assess this work in its intended setting. Show what to keep, what to change first, and how to verify the result."

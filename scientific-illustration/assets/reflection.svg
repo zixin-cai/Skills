@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="448" viewBox="0 0 840 448" role="img" aria-labelledby="heading explanation" lang="en" style="max-width:100%;height:auto" font-family="sans-serif" font-size="26" fill="#152E41">
+<title id="heading">Plane mirror reflection at equal angles</title>
+  <desc id="explanation">Light travels from the upper left to point O on a horizontal mirror and reflects toward the upper right. Both rays make a 60° angle with the dashed vertical normal. The angles are exact. Lengths are schematic.</desc>
+  <rect width="840" height="448" fill="#fff"/>
+  <g id="angles">
+    <path d="M420 298 L338.594 251 A94 94 0 0 1 420 204 Z" fill="#D7F1EF"/>
+    <path d="M420 298 L420 204 A94 94 0 0 1 501.406 251 Z" fill="#FCE5D2"/>
+    <path d="M338.594 251 A94 94 0 0 1 501.406 251" fill="none" stroke="#375264" stroke-width="2.5"/>
+    <g text-anchor="middle" font-weight="bold" font-size="31">
+      <text x="353" y="191">60°</text>
+      <text x="487" y="191">60°</text>
+    </g>
+  </g>
+  <g id="mirror">
+    <rect x="66" y="298" width="708" height="16" fill="#CAD5DC"/>
+    <path d="M66 298 H774" stroke="#152E41" stroke-width="5"/>
+    <text x="774" y="350" text-anchor="end">Plane mirror</text>
+  </g>
+  <g id="normal">
+    <path d="M420 65 V298" stroke="#53697A" stroke-dasharray="10 7" stroke-width="3"/>
+    <text x="420" y="47" text-anchor="middle">Normal</text>
+  </g>
+  <g id="incident" fill="#006D70">
+    <line x1="108.231" y1="118" x2="420" y2="298" stroke="#006D70" stroke-width="5"/>
+    <path d="M15 0 L-12 -10 V10 Z" transform="translate(255 202.737) rotate(30)"/>
+    <text x="106" y="94" font-weight="bold">Incident ray</text>
+  </g>
+  <g id="reflected" fill="#AE480B">
+    <line x1="420" y1="298" x2="731.769" y2="118" stroke="#AE480B" stroke-width="5"/>
+    <path d="M15 0 L-12 -10 V10 Z" transform="translate(585 202.737) rotate(-30)"/>
+    <text x="734" y="94" text-anchor="end" font-weight="bold">Reflected ray</text>
+  </g>
+  <g id="incidence-point">
+    <circle cx="420" cy="298" r="7" fill="#152E41"/>
+    <text x="420" y="350" text-anchor="middle" font-style="italic">O</text>
+  </g>
+  <g id="legend" font-size="23" fill="#314B5D">
+    <path d="M66 379 H774" stroke="#B5C6CF" stroke-width="1.5"/>
+    <path d="M66 410 H116" stroke="#152E41" stroke-width="4"/>
+    <path d="M121 410 L103 403 V417 Z" fill="#152E41"/>
+    <text x="135" y="418">Ray direction</text>
+    <path d="M290 410 H346" stroke="#53697A" stroke-dasharray="10 7" stroke-width="3"/>
+    <text x="357" y="418">Normal</text>
+    <text x="774" y="418" text-anchor="end">Lengths not to scale</text>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Systems"
+  short_description: "Define UI tokens, layouts, icon rules and interaction states"
+  default_prompt: "Use $design-systems to choose a visual direction for this product and apply it to key screens across sizes, using real content, audience needs and existing conventions."
