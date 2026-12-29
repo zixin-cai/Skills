@@ -1,143 +1,127 @@
 # Skills
 
-A collection of agent skills for work that benefits from a second look. Check whether two papers count the same people, edit a sentence without changing the evidence, or see whether a slide can be read from the back of a room.
+[Installation](#installation) · [Example prompts](#example-prompts) · [License](#license)
 
-**Start with the task.** Each folder has one `SKILL.md`. Follow the linked examples or checks only when they help. The instructions are in English, with Chinese writing guidance and bilingual examples where language matters. Deliver in the language the reader needs.
+## Search and research
 
-## Try one
-
-| What you want to do | A prompt to try |
+| Skill | What it does |
 | --- | --- |
-| Revise a paper | “Edit this paragraph for Results. Keep the uncertainty, and flag claims that the table cannot support.” |
-| Check research | “Which reports describe the same group of students? Count each group once and show the conflicting results.” |
-| Design a page | “Make the entrance easy to find on a phone. Give the page a visual detail that could only belong to this event.” |
-| Check the revision | “Compare these drafts for changed numbers, citations and qualifications. Tell me where I need to read the source again.” |
+| [anysearch](anysearch/SKILL.md) | Search the web, compare queries and extract page text with an existing AnySearch client. |
+| [deep-research](deep-research/SKILL.md) | Verify a disputed claim against primary sources and explain why reports disagree. |
+| [research-design](research-design/SKILL.md) | Narrow a research question, plan a pilot and decide what results would justify a full study. |
+| [literature-search](literature-search/SKILL.md) | Find papers and datasets, trace citations and check for corrections or retractions. |
+| [paper-analysis](paper-analysis/SKILL.md) | Trace a paper’s claim to its methods and figures, then recalculate the reported result. |
+| [research-synthesis](research-synthesis/SKILL.md) | Compare studies in an [evidence matrix](research-synthesis/assets/classroom.csv) and flag overlapping samples before combining results. |
+| [citation-management](citation-management/SKILL.md) | Convert reference formats, fix citation keys and check missing bibliographic details. |
+| [academic-workflow](academic-workflow/SKILL.md) | Revise manuscripts and abstracts, write peer reviews and draft responses to reviewers. |
 
-## Install locally
+## Data and quantitative work
 
-Read the relevant folder before enabling it. For [Codex](https://developers.openai.com/codex/skills/), a project can keep skills in `.agents/skills/`. Download this repository with **Code → Download ZIP** or clone it, then open a terminal in the extracted folder. This example copies just one skill into the current user's skill directory. It stops before replacing an existing skill.
+| Skill | What it does |
+| --- | --- |
+| [data-analysis-and-experiments](data-analysis-and-experiments/SKILL.md) | Plan experiments, check for data leakage and account for shared sources of uncertainty. |
+| [quantitative-verification](quantitative-verification/SKILL.md) | Check derivations and units, test [numerical convergence](quantitative-verification/scripts/check_refinement.py) and reconcile conflicting results. |
+| [sqlite-analysis](sqlite-analysis/SKILL.md) | Query SQLite databases in read-only mode and diagnose slow queries or inflated totals. |
+| [data-visualization](data-visualization/SKILL.md) | Turn data into charts, maps, tables and dashboards that show comparisons and uncertainty. |
+| [scientific-illustration](scientific-illustration/SKILL.md) | Draw experimental setups, optical paths and mechanisms with accurate labels and directions. |
+| [math-physics-visualization](math-physics-visualization/SKILL.md) | Explain proofs and physical models with diagrams, animations and [interactive experiments](math-physics-visualization/assets/oscillator.html). |
+
+## Writing and learning
+
+| Skill | What it does |
+| --- | --- |
+| [writing-suite](writing-suite/SKILL.md) | Draft, edit and translate English and Chinese prose. [Compare drafts](writing-suite/scripts/check_revision.py) for changes to numbers, citations and qualifiers. |
+| [learning-design](learning-design/SKILL.md) | Build lessons, practice activities and assessments around a learning goal. |
+| [career-communication](career-communication/SKILL.md) | Tailor résumés and cover letters, prepare interview answers and draft negotiation emails. |
+| [product-and-process-docs](product-and-process-docs/SKILL.md) | Write product requirements, decision records, operating procedures and handoff guides. |
+
+## Documents and presentations
+
+| Skill | What it does |
+| --- | --- |
+| [textbook-extraction](textbook-extraction/SKILL.md) | Recover equations, figures and exercises from scans and multi-column textbooks. |
+| [pdf-suite](pdf-suite/SKILL.md) | Extract text, recover scanned pages, fill PDF forms and verify the visible result. |
+| [latex](latex/SKILL.md) | Find the main TeX file, fix build errors and broken references, and check the PDF. |
+| [office-suite](office-suite/SKILL.md) | Plan editable slides and keep figures consistent across Word, Excel and PowerPoint. |
+| [editorial-design](editorial-design/SKILL.md) | Set type, spacing, page breaks and image placement for print and screen. |
+| [web-presentation-design](web-presentation-design/SKILL.md) | Create responsive HTML slides with keyboard navigation and print layouts. |
+
+## Design, web and motion
+
+| Skill | What it does |
+| --- | --- |
+| [design-systems](design-systems/SKILL.md) | Define a visual style, reusable components and interaction states across screen sizes. |
+| [webapp-engineering](webapp-engineering/SKILL.md) | Build and debug responsive web apps, forms and dashboards, including keyboard interactions. |
+| [design-review](design-review/SKILL.md) | Compare design drafts, identify visual problems and verify fixes in the finished work. |
+| [information-design](information-design/SKILL.md) | Plan images, photo series and covers, or map a process or system in a diagram. |
+| [video-art-direction](video-art-direction/SKILL.md) | Storyboard shots, time cuts and captions, and adapt framing for wide or vertical video. |
+
+## Software and delivery
+
+| Skill | What it does |
+| --- | --- |
+| [codebase-engineering](codebase-engineering/SKILL.md) | Trace behavior across modules and plan refactors that preserve existing interfaces. |
+| [rust-development](rust-development/SKILL.md) | Build and debug Rust libraries and command-line tools, including ownership and error handling. |
+| [software-quality](software-quality/SKILL.md) | Reproduce bugs, design regression tests and verify fixes against observed behavior. |
+| [git-devops-suite](git-devops-suite/SKILL.md) | Compare Git branches, explain unexpected pull request changes and plan merges. |
+| [devops-delivery](devops-delivery/SKILL.md) | Plan deployments, diagnose failed releases and define when to roll back. |
+| [security-compliance-suite](security-compliance-suite/SKILL.md) | Trace sensitive data and check whether controls meet access, retention and audit requirements. |
+
+## Markets and reporting
+
+| Skill | What it does |
+| --- | --- |
+| [stock-data-suite](stock-data-suite/SKILL.md) | Align trading calendars, check price data and calculate returns and rolling indicators. |
+| [public-markets-investing](public-markets-investing/SKILL.md) | Compare listed companies and funds, test valuations and examine benchmark exposure. |
+| [corporate-finance-accounting](corporate-finance-accounting/SKILL.md) | Reconcile financial statements, explain cash flow differences and analyze budget variances. |
+| [investment-banking-private-equity](investment-banking-private-equity/SKILL.md) | Check acquisition models, trace buyout funding and prepare due diligence questions. |
+| [finance-research-suite](finance-research-suite/SKILL.md) | Turn reviewed financial analysis into an earnings brief, research report or fact sheet. |
+| [interactive-research-report-en](interactive-research-report-en/SKILL.md) | Build interactive English research reports with source links and a readable static version. |
+
+## Marketing and subscriptions
+
+| Skill | What it does |
+| --- | --- |
+| [marketing-suite](marketing-suite/SKILL.md) | Define product positioning, plan launches and compare marketing channels. |
+| [marketing-web-assets](marketing-web-assets/SKILL.md) | Create landing pages, HTML emails, newsletters, lead forms and campaign banners. |
+| [marketing-lifecycle](marketing-lifecycle/SKILL.md) | Plan onboarding, renewal and win-back messages around customer actions. |
+| [saas-pricing-metrics](saas-pricing-metrics/SKILL.md) | Compare subscription tiers and calculate recurring revenue, retention and churn. |
+
+## Installation
+
+Download the repository with **Code → Download ZIP** or clone it. Open a terminal in the repository folder.
+
+To install `paper-analysis` for your user account in [Codex](https://developers.openai.com/codex/skills/), run the following in a macOS or Linux shell. It stops if the destination already exists.
 
 ```sh
 (
   set -eu
-  test -f paper-analysis/SKILL.md
-  dest="$HOME/.agents/skills/paper-analysis"
-  mkdir -p "$HOME/.agents/skills"
+  skill=paper-analysis
+  test -f "$skill/SKILL.md"
+  test -f LICENSE
+  base="$HOME/.agents/skills"
+  dest="$base/$skill"
+  mkdir -p "$base"
   mkdir "$dest"
-  cp -R paper-analysis/. "$dest/"
+  cp -R "$skill/." "$dest/"
+  cp LICENSE "$dest/COLLECTION-LICENSE"
 )
 ```
 
-For a project-only install, use the project's `.agents/skills` directory as the parent instead. Review what you copy. Nothing in these steps runs an installer or configures a service.
+For another skill, change `skill=paper-analysis` to its folder name. To install for one project, set `base` to that project's `.agents/skills` directory. Keep related skill folders side by side so their links work. Other agents may use a different skills directory.
 
-To keep cross-skill links intact, put the related folders beside one another, preserving their names. In another host, use its documented discovery directory. Reopen your agent if its catalog is stale. Ask naturally, or name a skill explicitly in a compatible client, for example `$paper-analysis`. Check that the agent actually read the relevant guide before trusting a specialized result.
+Ask for the task in your own words or mention the skill by name, as in the examples below. If a newly installed skill is missing, restart the agent. Configure any required tools or credentials separately.
 
-Most entries are usable as written. Selected folders include optional local checks and offline examples. Read the individual dependency notes first. Search, live data, rendering and other services require your own tools and permission. [AnySearch](anysearch/SKILL.md) is an optional client usage guide. Supply any credentials through your own environment, outside this repository. Never send confidential material to external tools without permission.
+## Example prompts
 
-## Choose by outcome
-
-- For a review, [find papers](literature-search/SKILL.md), [check one result](paper-analysis/SKILL.md), then [combine comparable evidence](research-synthesis/SKILL.md). Stop at the requested stage.
-- For graphics, [plot measurements](data-visualization/SKILL.md), [draw mechanisms](scientific-illustration/SKILL.md) or [direct an image](information-design/SKILL.md). Each has a different standard of correctness.
-- For a deck, choose [editable office slides](office-suite/SKILL.md) or [browser slides](web-presentation-design/SKILL.md). For a reading copy, start with [editorial layout](editorial-design/SKILL.md).
-- For web work, [establish the design](design-systems/SKILL.md), [implement it](webapp-engineering/SKILL.md) or [review existing work](design-review/SKILL.md). A visual example is a comparison point, never a mandatory house style.
-
-## 45 skills in 8 groups
-
-[Search and research](#search-and-research) · [Data and quantitative work](#data-and-quantitative-work) · [Writing and learning](#writing-and-learning) · [Documents and presentations](#documents-and-presentations) · [Design, web and motion](#design-web-and-motion) · [Software and delivery](#software-and-delivery) · [Markets and reporting](#markets-and-reporting) · [Marketing and subscriptions](#marketing-and-subscriptions)
-
-### Search and research
-
-| Skill | When to use it |
+| Skill | Prompt |
 | --- | --- |
-| [anysearch](anysearch/SKILL.md) | Run a second public web search, compare several queries or extract one page. |
-| [deep-research](deep-research/SKILL.md) | Resolve a disputed claim using primary sources and counterevidence. |
-| [research-design](research-design/SKILL.md) | Choose a tractable question and define what would change the decision. |
-| [literature-search](literature-search/SKILL.md) | Find papers, follow citations and locate the exact dataset release. |
-| [paper-analysis](paper-analysis/SKILL.md) | Check one paper against its methods, figures and reported metrics. |
-| [research-synthesis](research-synthesis/SKILL.md) | Combine studies without counting the same participants twice. |
-| [citation-management](citation-management/SKILL.md) | Fix a bibliography, reconcile metadata or change citation styles. |
-| [academic-workflow](academic-workflow/SKILL.md) | Edit a manuscript, calibrate claims and answer reviewers. |
+| `$paper-analysis` | Recalculate the improvement reported in Table 2. Which baseline did the authors use? |
+| `$academic-workflow` | Edit this paragraph for the Results section. Keep the uncertainty and flag claims the table cannot support. |
+| `$research-synthesis` | Which studies describe the same group of students? Count each group once and explain where the findings disagree. |
+| `$design-systems` | Design the mobile page for this festival. Make the venue entrance easy to find and use the poster artwork to guide the typography. |
+| `$writing-suite` | Compare these drafts. Flag any changes to numbers, citations or the strength of a claim. |
 
-### Data and quantitative work
+## License
 
-| Skill | When to use it |
-| --- | --- |
-| [data-analysis-and-experiments](data-analysis-and-experiments/SKILL.md) | Design a validation split, check leakage and separate shared measurement errors. |
-| [quantitative-verification](quantitative-verification/SKILL.md) | Test derivations, units, numerical convergence and calculation discrepancies. |
-| [sqlite-analysis](sqlite-analysis/SKILL.md) | Inspect a database and validate a join or aggregate without changing data. |
-| [data-visualization](data-visualization/SKILL.md) | Choose encodings for measured data, intervals, dense tables and maps. |
-| [scientific-illustration](scientific-illustration/SKILL.md) | Draw an experiment, mechanism or optical path with defensible annotations. |
-| [math-physics-visualization](math-physics-visualization/SKILL.md) | Connect a mathematical model to a diagram or interactive demonstration. |
-
-### Writing and learning
-
-| Skill | When to use it |
-| --- | --- |
-| [writing-suite](writing-suite/SKILL.md) | Edit English or Chinese prose, preserve voice, translate and check revisions. |
-| [learning-design](learning-design/SKILL.md) | Teach a concept at different levels and test for misconceptions. |
-| [career-communication](career-communication/SKILL.md) | Adapt a CV to a role and prepare evidence-based interview answers. |
-| [product-and-process-docs](product-and-process-docs/SKILL.md) | Translate decisions into requirements, acceptance tests and operating procedures. |
-
-### Documents and presentations
-
-| Skill | When to use it |
-| --- | --- |
-| [textbook-extraction](textbook-extraction/SKILL.md) | Recover equations, tables and exercises from difficult scans and column layouts. |
-| [pdf-suite](pdf-suite/SKILL.md) | Check PDF form values, page geometry and visible output. |
-| [latex](latex/SKILL.md) | Diagnose missing references, package errors and reproducible TeX builds. |
-| [office-suite](office-suite/SKILL.md) | Plan editable slides, coordinate documents and audit spreadsheet handoffs. |
-| [editorial-design](editorial-design/SKILL.md) | Set type, page rhythm, figure placement and print or screen layouts. |
-| [web-presentation-design](web-presentation-design/SKILL.md) | Build a presentation for a browser with keyboard navigation and readable slides. |
-
-### Design, web and motion
-
-| Skill | When to use it |
-| --- | --- |
-| [design-systems](design-systems/SKILL.md) | Choose a visual direction and map content and states to components and tokens. |
-| [webapp-engineering](webapp-engineering/SKILL.md) | Implement a responsive website or app with predictable interactions. |
-| [design-review](design-review/SKILL.md) | Compare existing drafts and verify a specific visual correction. |
-| [information-design](information-design/SKILL.md) | Direct a photo series, cover or illustration, or diagram a process. |
-| [video-art-direction](video-art-direction/SKILL.md) | Plan shots, cuts, captions and reframing around what viewers need to see. |
-
-### Software and delivery
-
-| Skill | When to use it |
-| --- | --- |
-| [codebase-engineering](codebase-engineering/SKILL.md) | Refactor module boundaries, callers or tools while preserving contracts. |
-| [rust-development](rust-development/SKILL.md) | Diagnose ownership, async and Cargo workspace issues. |
-| [software-quality](software-quality/SKILL.md) | Reproduce a regression and verify the fix from observable behavior. |
-| [git-devops-suite](git-devops-suite/SKILL.md) | Investigate changes, review a pull request or diagnose a failed CI run. |
-| [devops-delivery](devops-delivery/SKILL.md) | Plan a rollout, validate health signals and prepare a rollback. |
-| [security-compliance-suite](security-compliance-suite/SKILL.md) | Assess a defensive control and identify missing evidence or secret exposure. |
-
-### Markets and reporting
-
-| Skill | When to use it |
-| --- | --- |
-| [stock-data-suite](stock-data-suite/SKILL.md) | Check market data, dates and price conventions before analysis. |
-| [public-markets-investing](public-markets-investing/SKILL.md) | Compare listed businesses, test market assumptions and build scenarios. |
-| [corporate-finance-accounting](corporate-finance-accounting/SKILL.md) | Reconcile balances and trace differences to supporting records. |
-| [investment-banking-private-equity](investment-banking-private-equity/SKILL.md) | Challenge a deal model and prepare a diligence or investment decision. |
-| [finance-research-suite](finance-research-suite/SKILL.md) | Publish an approved financial analysis without changing its conclusions. |
-| [interactive-research-report-en](interactive-research-report-en/SKILL.md) | Make an existing research report explorable in a browser. |
-
-### Marketing and subscriptions
-
-| Skill | When to use it |
-| --- | --- |
-| [marketing-suite](marketing-suite/SKILL.md) | Write a campaign, refine product copy or investigate search visibility. |
-| [marketing-web-assets](marketing-web-assets/SKILL.md) | Create a compatible HTML email or campaign landing page. |
-| [marketing-lifecycle](marketing-lifecycle/SKILL.md) | Model cancellations, failed renewals and customer recovery paths. |
-| [saas-pricing-metrics](saas-pricing-metrics/SKILL.md) | Evaluate tier changes, recurring revenue and retention. |
-
-## Examples and checks
-
-- Open the [interactive oscillator](math-physics-visualization/assets/oscillator.html) in a browser after downloading the file. Change damping and compare velocity with the slope of displacement.
-- Use the [worked evidence matrix](research-synthesis/assets/classroom.csv) to practice spotting repeated samples. Its data are fictional.
-- Run `python3 quantitative-verification/scripts/check_refinement.py --help` or `python3 writing-suite/scripts/check_revision.py --help` from a checkout for the local checkers. A passing comparison cannot establish that a claim is true.
-
-## Sources and scope
-
-The collection includes original examples and adaptations. [Source notes and licenses](SOURCES.md) link methods to their upstream versions, authors and notices. Keep the applicable notices with copies. Third-party terms cover their respective material. No separate open-source license is granted here for the remaining original material.
-
-This is a portable edition. Some entries explain the workflow using tools you already have. Check calculations, permissions, outputs and source material for your use case. Examples are illustrative and do not authorize publication, account changes or transactions.
+Original material in this repository is covered by [MIT + No Capture 1.1](LICENSE), a source-available license. Third-party material retains its [original licenses and notices](SOURCES.md).

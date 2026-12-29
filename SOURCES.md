@@ -1,5 +1,7 @@
 # Source notes
 
+The [repository license](LICENSE) covers the original selection, arrangement and contributions across all skills. It follows [MIT + No Capture 1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE). Upstream material in adapted guides, examples and tools remains under its own terms. Keep the applicable license texts and attribution notices with any copies.
+
 The list below connects adapted methods to fixed upstream revisions and local license texts. The separate AnySearch entry identifies the client version and links to its release list. The adaptations reorganize the guidance, add examples and checks, and omit platform-specific installation steps. The English edition edits the instructions and keeps language-specific examples where useful. Credit, change notes and terms for each contribution remain with the corresponding guide and its notices.
 
 The [AnySearch guide](anysearch/SKILL.md) adapts the [v4.0.0 client documentation](https://github.com/anysearch-ai/anysearch-skill/releases). It excludes the runtime and account actions. See the [Apache license](anysearch/LICENSE) and [notice](anysearch/NOTICE).
